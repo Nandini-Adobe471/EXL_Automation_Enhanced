@@ -1,0 +1,19 @@
+
+# Environment / secrets
+.env
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/tests-examples
+/allure-report
+/allure-results
+/screenshots
+/reports
+
+# Screenshots and debug images anywhere in the repo
+*.png
+

@@ -1,0 +1,88 @@
+{
+  "default": {
+    "formatOptions": {
+      "snippetInterface": "async-await",
+      "resultsDir": "allure-results"
+    },
+    "format": [
+      "progress",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html",
+      "@cucumber/pretty-formatter",
+      "allure-cucumberjs/reporter",
+      "./src/support/custom-formatter.js:reports/custom-report.txt"
+    ],
+    "paths": [
+      "tests/features/*.feature"
+    ],
+    "dryRun": false,
+    "require": [
+      "src/support/*.js",
+      "tests/steps/*.js"
+    ],
+    "parallel": 1,
+    "tags": "not @skip"
+  },
+  "single": {
+    "formatOptions": {
+      "snippetInterface": "async-await",
+      "resultsDir": "allure-results"
+    },
+    "format": [
+      "progress",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html",
+      "@cucumber/pretty-formatter",
+      "allure-cucumberjs/reporter",
+      "./src/support/custom-formatter.js:reports/custom-report.txt"
+    ],
+    "dryRun": false,
+    "require": [
+      "src/support/*.js",
+      "tests/steps/*.js"
+    ],
+    "parallel": 1,
+    "tags": "not @skip"
+  },
+  "sanity": {
+    "formatOptions": {
+      "snippetInterface": "async-await",
+      "resultsDir": "allure-results"
+    },
+    "format": [
+      "progress",
+      "json:reports/cucumber-report.json",
+      "allure-cucumberjs/reporter"
+    ],
+    "paths": [
+      "tests/features/*.feature"
+    ],
+    "require": [
+      "src/support/*.js",
+      "tests/steps/*.js"
+    ],
+    "parallel": 1,
+    "tags": "@sanity and not @skip"
+  },
+  "regression": {
+    "formatOptions": {
+      "snippetInterface": "async-await",
+      "resultsDir": "allure-results"
+    },
+    "format": [
+      "progress",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html",
+      "allure-cucumberjs/reporter"
+    ],
+    "paths": [
+      "tests/features/*.feature"
+    ],
+    "require": [
+      "src/support/*.js",
+      "tests/steps/*.js"
+    ],
+    "parallel": 1,
+    "tags": "@regression and not @skip"
+  }
+}
